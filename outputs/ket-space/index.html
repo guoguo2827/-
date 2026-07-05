@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KET 太空单词闯关</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+    <main class="app">
+      <header class="topbar">
+        <section class="brand" aria-label="应用标题">
+          <div class="ship-badge" aria-hidden="true">🚀</div>
+          <div>
+            <p class="eyebrow">KET WORD MISSION</p>
+            <h1>太空单词闯关</h1>
+          </div>
+        </section>
+        <section class="stats" aria-label="学习进度">
+          <div><strong id="unlockedLevel">1</strong><span>已解锁等级</span></div>
+          <div><strong id="starCount">0</strong><span>星星</span></div>
+          <div><strong id="badgeCount">0</strong><span>装扮</span></div>
+        </section>
+      </header>
+
+      <nav class="tabs" aria-label="主导航">
+        <button class="tab active" data-view="learn">学习星球</button>
+        <button class="tab" data-view="quiz">单词测验</button>
+        <button class="tab" data-view="galaxy">星系地图</button>
+        <button class="tab" data-view="avatar">我的宇航员</button>
+      </nav>
+
+      <section class="mission-strip" aria-label="当前任务">
+        <div>
+          <p class="eyebrow">CURRENT MISSION</p>
+          <h2 id="missionTitle">第 1 级 · 颜色星球</h2>
+        </div>
+        <p id="missionHint">先学会 10 个词，再去测验。答对 4 题就能解锁下一站。</p>
+      </section>
+
+      <section class="view active" id="learnView" aria-labelledby="learnTitle">
+        <div class="panel level-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">20 LEVELS</p>
+              <h2 id="learnTitle">选择学习星球</h2>
+            </div>
+            <button class="soft-btn" id="resetBtn" type="button">重置进度</button>
+          </div>
+          <div class="level-grid" id="levelGrid"></div>
+        </div>
+
+        <div class="panel word-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" id="currentTheme">LEVEL 1</p>
+              <h2 id="wordTitle">颜色星球</h2>
+            </div>
+            <button class="primary-btn" id="startQuizBtn" type="button">去测验</button>
+          </div>
+          <div class="word-cards" id="wordCards"></div>
+        </div>
+      </section>
+
+      <section class="view" id="quizView" aria-labelledby="quizTitle">
+        <div class="panel quiz-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">QUIZ</p>
+              <h2 id="quizTitle">准备测验</h2>
+            </div>
+            <div class="quiz-score" id="quizProgress">0 / 5</div>
+          </div>
+          <div class="quiz-stage" id="quizStage"></div>
+        </div>
+      </section>
+
+      <section class="view" id="galaxyView" aria-labelledby="galaxyTitle">
+        <div class="panel galaxy-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">1500 WORD GALAXY</p>
+              <h2 id="galaxyTitle">1500词星系地图</h2>
+            </div>
+            <div class="galaxy-actions">
+              <button class="primary-btn" id="startThemeQuizBtn" type="button">主题测验</button>
+              <div class="lock-pill" id="galaxyLock">通关 20 级后开放</div>
+            </div>
+          </div>
+          <div class="galaxy-hero">
+            <div class="planet-orbit" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div>
+              <h3 id="galaxyStatus">先完成 200 个入门词</h3>
+              <p id="galaxyCopy">星系地图会按主题继续学习 KET 核心词，总目标 1500 词，包含前面的 200 个入门词。</p>
+            </div>
+          </div>
+          <div class="theme-grid" id="themeGrid"></div>
+          <div class="advanced-list" id="advancedList"></div>
+        </div>
+      </section>
+
+      <section class="view" id="avatarView" aria-labelledby="avatarTitle">
+        <div class="panel avatar-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">REWARDS</p>
+              <h2 id="avatarTitle">我的宇航员</h2>
+            </div>
+            <button class="soft-btn" id="randomOutfitBtn" type="button">换一套</button>
+          </div>
+          <div class="avatar-layout">
+            <div class="astronaut-scene">
+              <div class="moon"></div>
+              <div class="astronaut" id="astronaut" aria-label="宇航员预览">
+                <div class="helmet"><span id="visorSticker">★</span></div>
+                <div class="face">•ᴗ•</div>
+                <div class="body" id="suitBody"></div>
+                <div class="pack" id="backpack"></div>
+                <div class="arm left"></div>
+                <div class="arm right"></div>
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+              </div>
+            </div>
+            <div>
+              <h3>已获得装扮</h3>
+              <p class="muted">每通过一个等级，就会获得一个小部件。完成 20 级会得到高级宇航服。</p>
+              <div class="reward-grid" id="rewardGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" id="rewardModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-icon" id="rewardIcon">⭐</div>
+        <h2 id="rewardTitle">通关成功！</h2>
+        <p id="rewardText">你解锁了新奖励。</p>
+        <button class="primary-btn" id="closeRewardBtn" type="button">收下奖励</button>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
